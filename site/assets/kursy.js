@@ -98,3 +98,9 @@ function skaner(k){
     otvet(k,T,d,!vid[1]?'Вы не посмотрели второй режим: вся разгадка в разнице.':'',function(){S.ok=1;e.className='hd hor';kd.className='sk-k ok';kd.lastElementChild.textContent='ошибки нет';pokaz()},sbros)}});
 }
 })();
+/* дерево курсов: на телефоне ветка сложена до шести листьев; ветка показалась — ток дошёл, листья загорелись по одному */
+(function(){var A=function(s){return [].slice.call(document.querySelectorAll(s))};
+A('.dv-e').forEach(function(k){var l=k.previousElementSibling;l.classList.add('kor');k.hidden=false;k.onclick=function(){var n=l.children[6];l.classList.remove('kor');k.hidden=true;if(n)n.focus({preventScroll:true})}});
+if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var o=new IntersectionObserver(function(X){X.forEach(function(x){if(x.isIntersecting){o.unobserve(x.target);x.target.classList.add('go')}})},{rootMargin:'0px 0px -12% 0px'});
+A('.dv-l').forEach(function(e){if(e.getBoundingClientRect().top>innerHeight*.9){e.classList.add('zh');o.observe(e)}})})();
