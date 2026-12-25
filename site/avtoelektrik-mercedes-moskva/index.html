@@ -42,7 +42,7 @@ h1,h2{font-family:var(--sh);font-weight:600;letter-spacing:-.01em;word-spacing:.
 h1{font-size:clamp(23px,6.8vw,54px);line-height:1.14}.lt{font-family:"Golos Text",sans-serif;font-weight:800;font-size:1.07em;line-height:1;letter-spacing:0}@media(max-width:699px){h1.dln{font-size:6.4vw}h1 .lt.ps{display:block;line-height:1.14}}
 h2{font-size:clamp(20px,5.4vw,32px);line-height:1.2;scroll-margin-top:76px}
 h3{font-size:18px;line-height:1.3;font-weight:700}
-.mut{color:var(--mut)}.vod{color:var(--mut);margin-top:8px;max-width:62ch}
+.mut{color:var(--mut)}.vod{color:var(--mut);margin-top:8px;max-width:36em}
 .sek{padding:44px 0 0}
 .pro{background:repeating-linear-gradient(-45deg,#F5B526 0 14px,#1C1400 14px 28px);padding:5px 0}
 .pro p{background:var(--y);color:var(--yt);font-size:13.5px;line-height:1.35;font-weight:600;text-align:center;padding:6px 16px}
@@ -53,7 +53,7 @@ h3{font-size:18px;line-height:1.3;font-weight:700}
 .kn.b{background:#0E141900;color:var(--ink);box-shadow:inset 0 0 0 1.5px #475664;font-weight:600}
 .ch{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:22px;border:1.5px solid #3A4855;background:#111920;font-size:15px;font-weight:500;line-height:1.2;text-align:left;transition:background .2s,border-color .2s,color .2s}
 .ch[aria-pressed=true],.ch.gor{background:var(--y);border-color:var(--y);color:var(--yt);font-weight:700}
-.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.chs>*{max-width:100%;white-space:normal}
 .ch,.sets>*,#menu a,.kro a,.niz a{color:inherit;text-decoration:none}.ch.gor{color:var(--yt)}
 .ssl{display:block;background:none;border:0;padding:10px 0;color:var(--y);font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:#F5B52666;text-underline-offset:4px}
 @media(hover:hover){.kn:hover{background:#FFC83F}.kn.b:hover{background:#1D2731}.ch:hover{border-color:var(--y)}.ch[aria-pressed=true]:hover{background:#FFC83F}}
@@ -225,7 +225,7 @@ html.ios .prl-k .mg-g,html:not(.ios) .prl-k .mg-a{order:2}html.ios .prl-k .mg-g,
 .tlf .ek{animation:tlf var(--dl,16s) cubic-bezier(.5,0,.5,1) infinite alternate;animation-play-state:paused;will-change:transform}.tlf.zh .ek{animation-play-state:running}
 @keyframes tlf{0%,14%{transform:none}86%,to{transform:translateY(var(--sd,0))}}
 @media(min-width:700px){.prl{grid-template-columns:1fr 300px;align-items:stretch}.prl-t{padding:26px 0 26px 26px}.prl-f{height:auto;min-height:392px;padding-top:30px}}
-@media(max-width:360px){.prl-k .kn{flex-basis:100%}}
+@media(max-width:380px){.prl-k .kn{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.tlf .ek{animation:none}}
 .w>.raz.pril,main>.w.pril{padding-top:0}
 .mu{margin:0 0 22px;padding:14px 16px;border:1px solid var(--ln);border-radius:18px;background:var(--k);color:var(--ink)}
@@ -248,9 +248,9 @@ html.mu-on body:has(#bar:not(.on)) .mu-mini,html.mu-on body:not(:has(#bar)) .mu-
 @media(min-width:900px){.mu-mini,html.mu-on body:has(#bar:not(.on)) .mu-mini{left:16px;right:auto;bottom:16px;width:390px}html.mu-on footer{padding-bottom:104px}}
 @media(max-width:899px){body:has(#gde:focus) .mu-mini,body.mo .mu-mini{display:none}}
 article.mt>.raz.pril{padding-left:0;padding-right:0}</style>
-<script src="../assets/msk.js?v=4bf19a38" defer></script>
-<script src="../assets/karta-dannye.js?v=4bf19a38" defer></script>
-<script src="../assets/karta.js?v=4bf19a38" defer></script>
+<script src="../assets/msk.js?v=2869f01d" defer></script>
+<script src="../assets/karta-dannye.js?v=2869f01d" defer></script>
+<script src="../assets/karta.js?v=2869f01d" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id": "https://avtoelektrik.pro/#org","name":"АвтоЭлектрик PRO","areaServed":["Москва","Московская область"],"url": "https://avtoelektrik.pro/","logo":{"@type":"ImageObject","url": "https://avtoelektrik.pro/icon-512.png","width":512,"height":512}},{"@type":"Service","name":"Автоэлектрик Mercedes","serviceType":"Автоэлектрик Mercedes","areaServed":["Москва","Московская область"],"provider":{"@id": "https://avtoelektrik.pro/#org"},"url": "https://avtoelektrik.pro/avtoelektrik-mercedes-moskva"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Загорелось всё сразу. Это конец электронике?","acceptedAnswer":{"@type":"Answer","text":"Скорее всего, нет. Так Mercedes реагирует на просевшее напряжение: блоки теряют связь и жалуются друг на друга. Проверка начинается с батареи."}},{"@type":"Question","name":"W204 завёлся с третьего раза. Можно забыть?","acceptedAnswer":{"@type":"Answer","text":"Не стоит. Именно так, через раз, начинает сдаваться блокировка руля. Пока машина заводится, выбор вариантов у вас шире."}},{"@type":"Question","name":"Поменял большую батарею, а сообщение осталось. Почему?","acceptedAnswer":{"@type":"Answer","text":"Скорее всего, оно про вторую, маленькую. На GLA она в ногах пассажира, на W204 после 2011 года — в багажнике."}},{"@type":"Question","name":"Можно ли доехать, если коробка сама встала в парковку?","acceptedAnswer":{"@type":"Answer","text":"Нет. На ранних GLK это бывает из-за замка, который не видит ключ. Вызывайте мастера или эвакуатор."}},{"@type":"Question","name":"Старая ошибка «SOS» на ML из Америки. Чинить?","acceptedAnswer":{"@type":"Answer","text":"Это сообщение системы экстренной связи, которая работала в США. На езду оно не влияет."}},{"@type":"Question","name":"После мойки пищит парктроник и пропала камера. Блок сгорел?","acceptedAnswer":{"@type":"Answer","text":"Чаще в разъёме вода. На W213 и GLK это известная история. Высушили и защитили контакт — смотрим, вернулось ли."}},{"@type":"Question","name":"Подойдёт ли SAM с разборки?","acceptedAnswer":{"@type":"Answer","text":"Не любой. Совпасть должны номер и исполнение, а после установки блок настраивают под вашу комплектацию."}},{"@type":"Question","name":"Приедете на Sprinter или Vito?","acceptedAnswer":{"@type":"Answer","text":"Скажите год и кузов при звонке: возьмётся ли мастер именно за вашу машину, он ответит сразу. Надёжных данных о слабых местах Sprinter мы не нашли и выдумывать их не станем."}},{"@type":"Question","name":"Зависла COMAND. Нужна новая магнитола?","acceptedAnswer":{"@type":"Answer","text":"Не сразу. На W213 причиной бывает перегрев, диск или сам блок. Сначала перезагрузка и проверка питания, потом решение."}},{"@type":"Question","name":"Можно ли самому заменить датчик в ручке двери?","acceptedAnswer":{"@type":"Answer","text":"Ручку снять можно, но сначала проверьте батарейку ключа и второй ключ. Датчики на W213 могут отказать уже после 50–90 тысяч километров, но причина бывает и в проводе."}},{"@type":"Question","name":"Есть ли гарантия?","acceptedAnswer":{"@type":"Answer","text":"Ремонт с гарантией, она входит в стоимость. Условия зависят от объёма работ, мастер скажет их до начала."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item": "https://avtoelektrik.pro/"},{"@type":"ListItem","position":2,"name":"Марки","item": "https://avtoelektrik.pro/#marki"},{"@type":"ListItem","position":3,"name":"Mercedes","item": "https://avtoelektrik.pro/avtoelektrik-mercedes-moskva"}]}]}</script>
 <noscript><style>#bar,[data-d],#slu,#karta,#vsp{display:none!important}.nj{margin:14px auto;padding:0 16px;max-width:1200px}@media(max-width:899px){#burg,.pod>button{display:none}header .w{flex-wrap:wrap;height:auto;padding-top:10px}#menu{display:flex;flex-wrap:wrap;gap:0 18px;position:static;width:100%;padding:4px 0;border:0}#menu a{width:auto;border:0;min-height:44px}.pod{display:contents}}</style></noscript>
 </head>
