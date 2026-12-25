@@ -263,3 +263,5 @@ html.mu-on body:has(#bar:not(.on)) .mu-mini,html.mu-on body:not(:has(#bar)) .mu-
 @media(min-width:900px){.mu-mini,html.mu-on body:has(#bar:not(.on)) .mu-mini{left:16px;right:auto;bottom:16px;width:390px}html.mu-on footer{padding-bottom:104px}}
 @media(max-width:899px){body:has(#gde:focus) .mu-mini,body.mo .mu-mini{display:none}}
 article.mt>.raz.pril{padding-left:0;padding-right:0}
+/* в меню восемь пунктов: на планшете и маленьком ноутбуке строка не ломается */
+@media(min-width:900px) and (max-width:1199px){#menu{gap:0}#menu a{padding-left:7px;padding-right:7px;font-size:14px;white-space:nowrap}header .w{gap:8px}header .w>a{flex:none}#menu a.pr-menu{display:none}}

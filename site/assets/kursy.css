@@ -74,3 +74,7 @@
 @media(max-width:374px){.tp-g button{padding-left:1px;padding-right:1px}.tp-g span{font-size:12px;letter-spacing:-.2px}}
 @media(max-width:699px){.tb.dl[style*="--n:4"] th,.tb.dl[style*="--n:4"] td:not(:first-child){padding-left:6px;padding-right:2px}.tb.dl[style*="--n:4"] th{font-size:12px;letter-spacing:-.35px}}
 @media(min-width:760px){.mst small{hyphens:none}}
+/* ветка «Курсы по направлениям»: четвёртый провод, карточки сложены до шести на телефоне */
+.v0{--c:#9FBF6B}#napravleniya{scroll-margin-top:76px}.v0>h3 em{color:#0F161C}
+.tem.kor a:nth-child(n+7){display:none}@media(min-width:760px){.tem.kor a:nth-child(n+7){display:grid}.dv-l.tem.np{grid-template-columns:1fr 1fr}}
+.v0 .dv-t{border-left:3px solid var(--c)}.np .dv-t{border-left:3px solid #9FBF6B}
