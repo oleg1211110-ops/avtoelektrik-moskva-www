@@ -38,8 +38,10 @@ var og=$('.ogl');if(og&&matchMedia('(min-width:1000px)').matches)og.open=true;
 var VI=new Map(),tv=null,vt=0;
 function rol(){var l=null,m=.25;VI.forEach(function(r,v){if(r>=m&&(r>m||!l)){m=r;l=v}});if(l===tv)return;if(tv)tv.pause();tv=l;if(!l||M.tiho)return;if(!l.getAttribute('src')){/* Safari убирает постер раньше первого кадра: та же картинка лежит под роликом */if(l.poster)l.style.background='url("'+l.poster+'") center/cover no-repeat';l.src=l.dataset.src}var p=l.play();if(p)p.catch(function(){})}
 var io=new IntersectionObserver(function(X){X.forEach(function(x){VI.set(x.target,x.isIntersecting?x.intersectionRatio:0)});clearTimeout(vt);vt=setTimeout(rol,140)},{threshold:[0,.25,.5,.75,1]}),
- dal=new IntersectionObserver(function(X){X.forEach(function(x){var v=x.target;if(x.isIntersecting&&v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute('data-poster')}if(!x.isIntersecting&&v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}})},{rootMargin:'50% 0px'});
-$$('video[data-src]').forEach(function(v){io.observe(v);dal.observe(v)});
+ dal=new IntersectionObserver(function(X){X.forEach(function(x){var v=x.target;if(!x.isIntersecting&&v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}})},{rootMargin:'50% 0px'}),
+/* картинка ролика грузится за полтора экрана, чтобы на её месте не было пустоты */
+ post=new IntersectionObserver(function(X){X.forEach(function(x){var v=x.target;if(!x.isIntersecting)return;v.poster=v.dataset.poster;v.removeAttribute('data-poster');post.unobserve(v)})},{rootMargin:'150% 0px'});
+$$('video[data-src]').forEach(function(v){io.observe(v);dal.observe(v);if(v.dataset.poster)post.observe(v)});
 /* подпись «было → стало» идёт вместе с роликом */
 $$('.rol').forEach(function(f){var v=$('video',f),s=+f.dataset.s;if(v&&!M.tiho)v.addEventListener('timeupdate',function(){f.classList.toggle('r-do',v.currentTime<s);f.classList.toggle('r-po',v.currentTime>=s)})});
 var vp=$('#vsp');if(vp)vp.onclick=function(){if(M.tiho)M.tost('Включено «меньше движения»: вступление не показываем.');else window.__vst()};

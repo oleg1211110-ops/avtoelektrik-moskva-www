@@ -165,7 +165,7 @@ function metki(){
 /* ---------- выбор зоны ---------- */
 function vybor(z){if(S.z===z)return zakr();if(S.v==='O'&&!D.z[z].g&&cam.s<.26&&!S.z){S.v='M';S.ot=null;karta();kartochka();return}otkr(z)}
 function otkr(z,r,pl){S.z=z;S.r=r||null;S.pl=pl||null;S.ot=null;if(D.z[z].g&&S.v==='M'&&!shir.matches)S.v='O';karta();potom(function(){kartochka();potom(function(){vkladki();pole();vid()})})}
-function zakr(){S.z=S.r=S.pl=null;karta();potom(function(){kartochka();potom(function(){vkladki();pole()})})}
+function zakr(){S.zk=1;S.z=S.r=S.pl=null;karta();potom(function(){kartochka();potom(function(){vkladki();pole()})})}
 function vid(){if(shir.matches)return;var y=okno.getBoundingClientRect().top;if(y<58||y>92)scrollBy({top:y-66,behavior:MYAG})}
 function pole(){$('#gde').value=S.pl||S.r||(S.z?D.z[S.z].n:'')}
 function vse(){karta();kartochka();vkladki();pole()}
@@ -184,7 +184,7 @@ $$('.per3 button').forEach(function(b){b.onclick=function(){S.t=b.dataset.t;vkla
 $('#lent').addEventListener('click',function(e){var b=e.target.closest('.ch');if(!b)return;var k=b.dataset.k;
   if(S.t==='g'){if(S.z===k)zakr();else otkr(k)}else{S[S.t]=S[S.t]===k?'any':k;S.ot=null;S.pogas=null;vse()}});
 function kKarte(){K.scrollIntoView({behavior:MYAG,block:'start'})}
-function filtr(u,m,t){if(u)S.u=u;if(m)S.m=m;S.t=t||(m?'m':'u');S.z=S.r=S.pl=S.ot=null;S.v='M';vse();t==='g'?MS.vybrat():kKarte()}
+function filtr(u,m,t){if(u)S.u=u;if(m)S.m=m;S.t=t||(m?'m':'u');S.zk=1;S.z=S.r=S.pl=S.ot=null;S.v='M';vse();t==='g'?MS.vybrat():kKarte()}
 
 /* ---------- карточка мастера ---------- */
 var MIN=45,SEK=18;   // статус живёт 45 минут; в пробе это 18 секунд
@@ -219,7 +219,7 @@ function tekst(){var a=[];if(S.sim!==null){var s=T.s[S.sim];a.push((s.m||s.n)+(S
   if(S.pl||S.r||S.z)a.push('Стою: '+(S.pl||S.r||D.z[S.z].n)+'.');a.push(S.m!=='any'?'Машина: '+T.m[S.m].n+', год: ':'Марка и год: ');return 'Здравствуйте! '+a.join(' ')}
 
 /* ---------- звонок и нажатия ---------- */
-function zvon(){
+function zvon(){if(!S.z&&!S.ot&&!S.zk&&P0.z){S.z=P0.z;vse()}
   if(!S.z||!est(S.z)){kKarte();var p=$('.po');p.classList.remove('mig');void p.offsetWidth;p.classList.add('mig');tost(S.z?'Здесь такого мастера нет. Откройте ближайшего.':'Сначала место: у каждой зоны свой мастер и свой номер.');return}
   var g=mast(S.z);if(g.length===1){location.href='tel:'+g[0].t;return}if(g.length){kart.scrollIntoView({behavior:MYAG,block:'center'});return}
   okn('<h2>Здесь начнётся звонок</h2><p>На сайте телефон сразу наберёт номер мастера. Зона: '+E(D.z[S.z].n)+'. Без заявки и диспетчера.</p><p>'+Z('имя мастера')+' '+Z('номер мастера')+'</p><p class="mut">Это черновик, звонок выключен.</p><button type="button" class="kn" data-x>Понятно</button>')}
