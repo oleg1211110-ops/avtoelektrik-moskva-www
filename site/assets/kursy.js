@@ -20,7 +20,7 @@ function test(k){
     if(vy){OT[j]=JSON.parse(b.dataset.w);if(!j)kto=b.textContent;A.forEach(function(x){x.setAttribute('aria-pressed',x===b)});j<n-1?(idi(j+1),fok(V[j+1].querySelector('.te-q'))):itog(sovet());return}
     var da=!!b.dataset.da,r=v.querySelector('.te-r');if(da)verno++;A.forEach(function(x){x.disabled=true;x.className=x.dataset.da?'da':x===b?'net':'tih'});r.querySelector('b').textContent=da?'Верно.':'Не так.';r.className='te-r '+(da?'da':'net');r.hidden=false;fok(r);
     dk.textContent=j<n-1?'Дальше':'Итог';d.hidden=false}})});
-  dk.onclick=function(){if(vy){if(i)idi(i-1);return}i<n-1?(idi(i+1),fok(V[i].querySelector('.te-q'))):itog('<p class="te-b">'+verno+' из '+n+'</p><p>'+(verno===n?'Всё верно. Основу вы уже чувствуете, дальше интереснее.':verno>n/2?'Хорошо. Там, где промахнулись, перечитайте разбор: на машине это сбережёт деталь.':'Так и начинают. Ради этих ответов и нужен курс: через неделю они покажутся простыми.')+'</p>')};
+  dk.onclick=function(){if(vy){if(i)idi(i-1);return}i<n-1?(idi(i+1),fok(V[i].querySelector('.te-q'))):itog('<p class="te-b">'+verno+' из '+n+'</p><p>'+(verno===n?'Всё верно. Основу вы уже поняли, дальше интереснее.':verno>n/2?'Хорошо. Там, где промахнулись, перечитайте разбор: на машине это сбережёт деталь.':'Так и начинают. Ради этих ответов и нужен курс: через неделю они покажутся простыми.')+'</p>')};
   function sovet(){var I=JSON.parse(k.dataset.i),B={},l='osnova',mx=-1;OT.forEach(function(w,q){Object.keys(w).forEach(function(c){B[c]=(B[c]||0)+w[c]+q*.01})});Object.keys(B).forEach(function(c){if(I[c]&&B[c]>mx){mx=B[c];l=c}});
     var x=I[l],o=I.osnova,sn=!/^(osnova|voditel|simul|besplat|gde)$/.test(l)&&!/чиню|сервис/i.test(kto)&&o,e=Object.keys(B).filter(function(c){return c!==l&&I[c]&&I[c][2]&&!(sn&&c==='osnova')}).sort(function(a,b){return B[b]-B[a]});
     return '<p class="in-t">Вам подойдёт</p><h3>'+E(x[0])+'</h3><p>'+E(x[1])+'</p>'+(sn?'<p class="te-s">Начните с основы: '+(o[2]?'<a href="'+o[2]+'">'+E(o[0])+'</a>':'<b>'+E(o[0])+'</b>')+'. Без неё дальше идти рано.</p>':'')+(x[2]?'<a class="kn" href="'+x[2]+'">'+E(x[3]||'Посмотреть программу')+'</a>':'')+(e.length?'<p class="te-e">Ещё загляните: '+e.map(function(c){return '<a href="'+I[c][2]+'">'+E(I[c][0])+'</a>'}).join(', ')+'</p>':'')}
@@ -84,7 +84,7 @@ function tablo(k){
   B.forEach(function(b){b.onclick=function(){zam(+b.dataset.i,b)}});
   var H=$$('.hd',k);function sbros(){ok=0;Z={};e.textContent='– – –';s.textContent='нажмите на замер';B.forEach(function(b){b.className='';b.querySelector('b').textContent='?';b.querySelector('u').style.transform='scaleY(0)'});H.forEach(function(b){b.className='hd'});var o=k.querySelector('.ur-o');o.className='ur-o';o.innerHTML=''}
   H.forEach(function(a){a.onclick=function(){if(ok)return;var d=a.dataset.k,da=d===T.x,ne=T.nado.filter(function(i){return !Z[i]});H.forEach(function(x){x.className='hd'+(x===a?da?' plo':' vyb':'')});if(da)T.nado.forEach(function(i){B[i].classList.add('plo')});
-    otvet(k,T,d,ne.length?da?'Но замер «'+L[ne[0]][0]+'» вы пропустили. На машине без него это была бы догадка.':'Сначала сделайте все замеры: разгадка в разнице между ними.':'',function(){ok=1;a.className='hd hor';B.forEach(function(b,i){b.classList.remove('plo');if(L[i][3]!==undefined)zam(i,b)})},sbros)}});
+    otvet(k,T,d,ne.length?da?'Но замер «'+L[ne[0]][0]+'» вы пропустили. На машине без него это была бы догадка.':'Сначала сделайте все замеры: ответ виден по разнице между ними.':'',function(){ok=1;a.className='hd hor';B.forEach(function(b,i){b.classList.remove('plo');if(L[i][3]!==undefined)zam(i,b)})},sbros)}});
 }
 
 /* ---------- экран сканера: режим меняет числа, ответ — деталь на пути воздуха и топлива */
@@ -95,7 +95,7 @@ function skaner(k){
   var na=rezh(k,function(i){S.r=i;vid[i]=1;pokaz()});vid[0]=1;pokaz();
   function sbros(){S.ok=0;vid={0:1};kd.className='sk-k';kd.lastElementChild.textContent='ошибка есть';var o=k.querySelector('.ur-o');o.className='ur-o';o.innerHTML='';$$('.hd',k).forEach(function(b){b.className='hd'});na(0)}
   $$('.hd',k).forEach(function(e,i,A){e.onclick=function(){if(S.ok)return;var d=e.dataset.k,da=d===T.x;A.forEach(function(x){x.className='hd'+(x===e?da?' plo':' vyb':'')});
-    otvet(k,T,d,!vid[1]?'Вы не посмотрели второй режим: вся разгадка в разнице.':'',function(){S.ok=1;e.className='hd hor';kd.className='sk-k ok';kd.lastElementChild.textContent='ошибки нет';pokaz()},sbros)}});
+    otvet(k,T,d,!vid[1]?'Вы не посмотрели второй режим: ответ виден по разнице.':'',function(){S.ok=1;e.className='hd hor';kd.className='sk-k ok';kd.lastElementChild.textContent='ошибки нет';pokaz()},sbros)}});
 }
 })();
 /* дерево курсов: на телефоне ветка сложена до шести листьев; ветка показалась — ток дошёл, листья загорелись по одному */
