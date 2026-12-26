@@ -47,6 +47,19 @@ $$('.rol').forEach(function(f){var v=$('video',f),s=+f.dataset.s;if(v&&!M.tiho)v
 var vp=$('#vsp');if(vp)vp.onclick=function(){if(M.tiho)M.tost('Включено «меньше движения»: вступление не показываем.');else window.__vst()};
 return M})();
 
+/* Сайт без мастеров: «Что случилось?» ведёт на разбор «Сделай сам» или к помощнику в приложении. Данные — в самой странице, наружу ничего не уходит. */
+(function(){var D=document.getElementById('sldan');if(!D)return;var T=JSON.parse(D.textContent),E=MS.E,tiho=MS.tiho?'auto':'smooth';
+var sam=function(L){return '<ol class="sam">'+L.map(function(p,n){return '<li><b>'+(n+1)+'</b><span>'+E(p)+'</span></li>'}).join('')+'</ol>'},
+ kn=function(L){return '<div class="kns">'+L.map(function(x,i){return '<a class="kn'+(i?' b':'')+'" href="'+E(x[0])+'">'+E(x[1])+'</a>'}).join('')+'</div>'};
+function panel(s,g){if(s.z){g.innerHTML='<h3>Проверьте сами</h3>'+sam(s.p)+'<h3>Что написать помощнику</h3>'+sam(s.z)+kn(s.k);return}
+ g.innerHTML='<h3>Проверьте сами</h3>'+sam(s.p)+'<p class="vop">'+E(s.q)+'</p><div class="chs">'+s.a.map(function(a,n){return '<button type="button" class="ch" data-n="'+n+'" aria-pressed="false">'+E(a.n)+'</button>'}).join('')+'</div><div data-o aria-live="polite"></div>';
+ g.querySelectorAll('.chs .ch').forEach(function(b){b.onclick=function(){var a=s.a[+b.dataset.n];g.querySelectorAll('.chs .ch').forEach(function(x){x.setAttribute('aria-pressed',x===b)});g.querySelector('[data-o]').innerHTML='<div class="otv"><p>'+E(a.t)+'</p>'+kn(a.k)+'</div>'}})}
+var S=document.getElementById('slu'),B=S?[].slice.call(S.children):[],pan=document.createElement('div');pan.className='pan';
+B.forEach(function(b,i){b.onclick=function(){var ot=b.getAttribute('aria-expanded')==='true';B.forEach(function(x){x.setAttribute('aria-expanded',false)});pan.remove();if(ot)return;
+ b.setAttribute('aria-expanded',true);var l=b;B.forEach(function(x){if(x.offsetTop===b.offsetTop)l=x});l.after(pan);pan.style.animation='none';void pan.offsetWidth;pan.style.animation='';panel(T[i],pan);
+ if(!MS.shir.matches)scrollBy({top:b.getBoundingClientRect().top-72,behavior:tiho})}});
+var h=/^#slu-([a-z]+)$/.exec(location.hash);if(h)setTimeout(function(){var i=T.findIndex(function(s){return s.i===h[1]});if(B[i]){B[i].click();B[i].scrollIntoView({block:'center'})}},60);})();
+
 /* «Сказания АвтоЭлектрик PRO»: плеер с avtoelektrik-pro.kz. Делает _t/muzyka_iz_etalona.py, руками не править. Без автозапуска: пока не нажали, музыка не грузится */
 (function(){
 var T=[["ne-uydet-gde-master-est", "Не уйдёт, где мастер есть"], ["upyr-nochnoy", "Упырь ночной"], ["storozh-oboroten", "Сторож-оборотень"], ["liho-odnoglazoe", "Лихо одноглазое"], ["stuzha", "Стужа"], ["spyashchiy-nasos", "Спящий насос"], ["leshiy-oborotov", "Леший оборотов"], ["volshebnoe-oko", "Волшебное око"], ["kniga-zaklinaniy", "Книга заклинаний"], ["skazy-staryh-masterov", "Сказы старых мастеров"], ["ognennye-znaki", "Огненные знаки"], ["uchenik", "Ученик"], ["putnik", "Путник"], ["car-zverey", "Царь зверей"], ["vedro-s-boltami", "Ведро с болтами"], ["rendzh-rover", "Рендж Ровер — английский лорд"], ["zhnec-so-svalki", "Жнец со свалки"], ["myshiny-car", "Мышиный царь"], ["zmey-gorynych", "Змей Горыныч"], ["solovey-razboynik", "Соловей-разбойник"], ["kikimora", "Кикимора"], ["bizon-f150", "Бизон F-150"], ["vrangler-i-dryoma", "Вранглер и Дрёма"], ["gelendvagen-i-suhovey", "Гелендваген и Суховей"], ["kamri-i-morok", "Камри и Морок"], ["chertov-spor-2", "Чёртов спор"], ["subaru-i-momus", "Субару и Момус"]],B='https://help.avtoelektrik-pro.kz/skazaniya/audio/',K='aepMu',d=document,a=null,i=0,mini=null,saveAt=0,st=null;
