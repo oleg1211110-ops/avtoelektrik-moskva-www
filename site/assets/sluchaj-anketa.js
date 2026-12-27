@@ -163,5 +163,8 @@ function kraj(){var t=$$('input[data-p],textarea[data-p]',boks),l=$$('.an-b',bok
 function obnov(b){var y=b.getBoundingClientRect().top,s='[data-v="'+b.dataset.v+'"][data-z="'+(window.CSS&&CSS.escape?CSS.escape(b.dataset.z):b.dataset.z)+'"]',f=document.activeElement===b;pokaz();var n=$(s,boks);if(n){scrollBy(0,n.getBoundingClientRect().top-y);if(f)n.focus({preventScroll:true})}}
 function nazad(){var r=ryad(),i=r.indexOf(KR);if(i>0)location.hash=r[i-1]}
 addEventListener('hashchange',pokaz);
-baza(function(){var g=function(){gde.gotov=1;pokaz()};if(!bd)return g();try{var r=bd.transaction('d').objectStore('d').get(1);r.onsuccess=function(){if(r.result){try{var f=r.result.m;A=prinyat(f);gde.k=r.result.k;gde.est=1}catch(e){}}g()};r.onerror=g}catch(e){g()}});
+/* пришёл со страницы услуги: #rabota-starter — эта работа уже отмечена */
+var izus=(/^#rabota-(\w+)$/.exec(location.hash)||[])[1];if(izus)history.replaceState(null,'',location.pathname+location.search);
+function izuslugi(){var n=izus&&C.rabota&&C.rabota(izus);izus='';if(n){sohr();MS.tost('Уже отметили работу: '+n)}}
+baza(function(){var g=function(){gde.gotov=1;pokaz();izuslugi()};if(!bd)return g();try{var r=bd.transaction('d').objectStore('d').get(1);r.onsuccess=function(){if(r.result){try{var f=r.result.m;A=prinyat(f);gde.k=r.result.k;gde.est=1}catch(e){}}g()};r.onerror=g}catch(e){g()}});
 })();

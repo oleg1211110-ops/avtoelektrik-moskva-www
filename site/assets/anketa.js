@@ -92,6 +92,7 @@ var C={bd:'msk-anketa',pervyj:'imya',im:'master',zony:'zony',chislo:/cena_ot$|^o
  prinyat:function(m,fo){m.odobril=m.odobreno_kogda='';m.soglasie=kop(PUST.soglasie);m.tarif=kop(PUST.tarif);m.foto=fo(m.foto);m.pribory.forEach(function(p){p.foto=fo(p.foto)});m.sluchai.forEach(function(s){s.foto=s.foto.map(fo).filter(Boolean).slice(0,3)});m.zony=m.zony.filter(function(z){return Zk[z]});m.uslugi=m.uslugi.filter(function(u){return Uk[u.kod]||u.kod==='drugoe'});},
  do_vybora:function(d,v){if(/\.kak$/.test(d.v)&&v.indexOf(d.z)<0){if(d.z==='diagnostika')v.length=0;else if(v.indexOf('diagnostika')>=0)v.splice(v.indexOf('diagnostika'),1)}},
  posle_vybora:function(d,v){if(d.v==='marki.znayu'&&v.length>R.marok_znayu){v.pop();osh([['marki.znayu','Здесь помещается пять. Остальные перенесите в «Берусь», они тоже будут на карточке.']]);return 1}},
+ rabota:function(k){if(!Uk[k])return '';if(!A.uslugi.some(function(u){return u.kod===k})){var u=kop(SP.uslugi);u.kod=k;A.uslugi.push(u)}return Uk[k][1]},
  klik:function(d,l){switch(d.a){
   case 'vyezd':A.vyezd=!A.vyezd;break;case 'rab':var n=-1;A.uslugi.forEach(function(u,j){if(u.kod===d.z)n=j});if(n<0){var u=kop(SP.uslugi);u.kod=d.z;A.uslugi.push(u);A.uslugi.sort(function(a,b){var s=function(q){for(var j=0;j<N.u.length;j++)if(N.u[j][0]===q.kod)return j;return 99};return s(a)-s(b)})}else A.uslugi.splice(n,1);break;
   case 'drug':var w=kop(SP.uslugi);w.kod='drugoe';A.uslugi.push(w);break;case 'vsem':A.uslugi.forEach(function(q){q.kak=A.uslugi[0].kak.slice()});break;case 'prib':var p=kop(SP.pribory);p.nazvanie=d.z;A.pribory.push(p);sohr();pokaz();kraj();return 2;case 'slu':A.sluchai.push(kop(SP.sluchai));sohr();location.hash='sl1-'+(A.sluchai.length-1);return 2;
@@ -212,5 +213,8 @@ function kraj(){var t=$$('input[data-p],textarea[data-p]',boks),l=$$('.an-b',bok
 function obnov(b){var y=b.getBoundingClientRect().top,s='[data-v="'+b.dataset.v+'"][data-z="'+(window.CSS&&CSS.escape?CSS.escape(b.dataset.z):b.dataset.z)+'"]',f=document.activeElement===b;pokaz();var n=$(s,boks);if(n){scrollBy(0,n.getBoundingClientRect().top-y);if(f)n.focus({preventScroll:true})}}
 function nazad(){var r=ryad(),i=r.indexOf(KR);if(i>0)location.hash=r[i-1]}
 addEventListener('hashchange',pokaz);
-baza(function(){var g=function(){gde.gotov=1;pokaz()};if(!bd)return g();try{var r=bd.transaction('d').objectStore('d').get(1);r.onsuccess=function(){if(r.result){try{var f=r.result.m;A=prinyat(f);gde.k=r.result.k;gde.est=1}catch(e){}}g()};r.onerror=g}catch(e){g()}});
+/* пришёл со страницы услуги: #rabota-starter — эта работа уже отмечена */
+var izus=(/^#rabota-(\w+)$/.exec(location.hash)||[])[1];if(izus)history.replaceState(null,'',location.pathname+location.search);
+function izuslugi(){var n=izus&&C.rabota&&C.rabota(izus);izus='';if(n){sohr();MS.tost('Уже отметили работу: '+n)}}
+baza(function(){var g=function(){gde.gotov=1;pokaz();izuslugi()};if(!bd)return g();try{var r=bd.transaction('d').objectStore('d').get(1);r.onsuccess=function(){if(r.result){try{var f=r.result.m;A=prinyat(f);gde.k=r.result.k;gde.est=1}catch(e){}}g()};r.onerror=g}catch(e){g()}});
 })();
