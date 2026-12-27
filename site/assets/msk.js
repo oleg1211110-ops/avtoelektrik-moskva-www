@@ -36,7 +36,7 @@ if(matchMedia('(min-width:900px)').matches)$$('.pdv details').forEach(function(d
 var og=$('.ogl');if(og&&matchMedia('(min-width:1000px)').matches)og.open=true;
 /* ролики: играет один, самый видимый. Ушёл дальше чем на пол-экрана — отдаём память и возвращаем постер */
 var VI=new Map(),tv=null,vt=0;
-function rol(){var l=null,m=.25;VI.forEach(function(r,v){if(r>=m&&(r>m||!l)){m=r;l=v}});if(l===tv)return;if(tv)tv.pause();tv=l;if(!l||M.tiho)return;if(!l.getAttribute('src')){/* Safari убирает постер раньше первого кадра: та же картинка лежит под роликом */if(l.poster)l.style.background='url("'+l.poster+'") center/cover no-repeat';l.src=l.dataset.src}var p=l.play();if(p)p.catch(function(){})}
+function rol(){var l=null,m=.25;VI.forEach(function(r,v){if(r>=m&&(r>m||!l)){m=r;l=v}});if(l===tv)return;if(tv)tv.pause();tv=l;if(!l||M.tiho)return;if(!l.getAttribute('src')){/* Safari убирает постер раньше первого кадра: та же картинка лежит под роликом */if(l.poster)l.style.background='url("'+l.poster+'") center/cover no-repeat';/* в начале ролика полсекунды стыка повтора: первый показ идёт сразу после него */l.src=l.dataset.src+(l.closest('.rol')?'#t=0.5':'')}var p=l.play();if(p)p.catch(function(){})}
 var io=new IntersectionObserver(function(X){X.forEach(function(x){VI.set(x.target,x.isIntersecting?x.intersectionRatio:0)});clearTimeout(vt);vt=setTimeout(rol,140)},{threshold:[0,.25,.5,.75,1]}),
  dal=new IntersectionObserver(function(X){X.forEach(function(x){var v=x.target;if(!x.isIntersecting&&v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}})},{rootMargin:'50% 0px'}),
 /* картинка ролика грузится за полтора экрана, чтобы на её месте не было пустоты */
