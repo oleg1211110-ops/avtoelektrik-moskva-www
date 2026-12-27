@@ -3,8 +3,8 @@
 (function(){'use strict';
 var M=MS,$$=function(s,o){return [].slice.call(o.querySelectorAll(s))},E=M.E,zp=function(v){return String(v).replace('.',',')},V1=function(v){return zp(v.toFixed(1))+' В'};
 /* рядом с экраном оживляем, до этого ничего не считаем */
-var zh=new IntersectionObserver(function(X){X.forEach(function(x){if(x.isIntersecting){zh.unobserve(x.target);var k=x.target;k.classList.contains('ur-d')?demo(k):k.dataset.t?({skan:skaner,tablo:tablo,cep:cep})[JSON.parse(k.dataset.t).vid](k):test(k)}})},{rootMargin:'400px 0px'});
-$$('.ur,.te,.ur-d',document).forEach(function(k){zh.observe(k)});
+var zh=new IntersectionObserver(function(X){X.forEach(function(x){if(x.isIntersecting){zh.unobserve(x.target);var k=x.target;k.classList.contains('sv')?srok(k):k.classList.contains('ur-d')?demo(k):k.dataset.t?({skan:skaner,tablo:tablo,cep:cep})[JSON.parse(k.dataset.t).vid](k):test(k)}})},{rootMargin:'400px 0px'});
+$$('.ur,.te,.ur-d,.sv',document).forEach(function(k){zh.observe(k)});
 function fok(e){e.tabIndex=-1;e.focus({preventScroll:true})}
 function hod(k,i){$$('.in-p i',k).forEach(function(e,n){e.className=n<i?'da':n===i?'zd':''})}
 function poyav(e){if(!M.tiho&&e.animate)e.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.22,1,.3,1)'})}
@@ -24,6 +24,21 @@ function test(k){
   function sovet(){var I=JSON.parse(k.dataset.i),B={},l='osnova',mx=-1;OT.forEach(function(w,q){Object.keys(w).forEach(function(c){B[c]=(B[c]||0)+w[c]+q*.01})});Object.keys(B).forEach(function(c){if(I[c]&&B[c]>mx){mx=B[c];l=c}});
     var x=I[l],o=I.osnova,sn=!/^(osnova|voditel|simul|besplat|gde)$/.test(l)&&!/чиню|сервис/i.test(kto)&&o,e=Object.keys(B).filter(function(c){return c!==l&&I[c]&&I[c][2]&&!(sn&&c==='osnova')}).sort(function(a,b){return B[b]-B[a]});
     return '<p class="in-t">Вам подойдёт</p><h3>'+E(x[0])+'</h3><p>'+E(x[1])+'</p>'+(sn?'<p class="te-s">Начните с основы: '+(o[2]?'<a href="'+o[2]+'">'+E(o[0])+'</a>':'<b>'+E(o[0])+'</b>')+'. Без неё дальше идти рано.</p>':'')+(x[2]?'<a class="kn" href="'+x[2]+'">'+E(x[3]||'Посмотреть программу')+'</a>':'')+(e.length?'<p class="te-e">Ещё загляните: '+e.map(function(c){return '<a href="'+I[c][2]+'">'+E(I[c][0])+'</a>'}).join(', ')+'</p>':'')}
+}
+
+/* ---------- срок курса: по своей неделе. Расчёт тот же, что в src/interaktiv.py */
+function srok(k){
+  var K=JSON.parse(k.dataset.k),G=$$('.sv-b',k),r=k.querySelector('.sv-r'),D=$$('.sv-d i',k),DN={2:[1,5],3:[0,2,5],4:[0,1,3,5],5:[0,1,2,3,5]},q=function(s){return k.querySelector(s)};
+  function sl(v,a,b,c){var d=v%10,s=v%100;return d===1&&s!==11?a:d>1&&d<5&&(s<12||s>14)?b:c}
+  function vyb(g){return $$('button',g).findIndex(function(b){return b.getAttribute('aria-pressed')==='true'})}
+  function mes(w){var m=Math.round(w/4.345*2)/2;return w<4?'меньше месяца':m<=1?'примерно месяц':'примерно '+zp(m)+' '+(m%1?'месяца':sl(m,'месяц','месяца','месяцев'))}
+  function schet(){var c=K[vyb(G[0])],d=vyb(G[1])+2,p=vyb(G[2])+1,h=r.getAttribute('aria-pressed')==='true'?1:0,e=d-h,V=Math.ceil(c[1]/p),W=Math.ceil(V/e),F=Math.ceil(Math.ceil(c[2]/p)/e),dn=DN[d];
+    q('.sv-n b').textContent=W+' '+sl(W,'неделя','недели','недель');q('.sv-n span').textContent=mes(W)+': '+V+' '+sl(V,'вечер','вечера','вечеров')+' с уроками'+(h?' и '+W+' у машины':'');
+    D.forEach(function(i,n){var m=dn.indexOf(n);i.className=m<0?'':h&&m===d-1?'svr':'svu'+(p>1?' sv2':'')});q('.sv-l .c').hidden=!h;
+    q('.sv-p u').style.transform='scaleX('+Math.min(1,F/W).toFixed(3)+')';q('.sv-o').textContent=c[2]>=c[1]?'Этот раздел открыт целиком, все '+c[1]+' уроков.':'Открытых '+c[2]+' уроков хватит на '+F+' '+sl(F,'неделю','недели','недель')+'.';
+    q('.sv-s').textContent=!h?'Без прибора в руках урок быстро забудется. Оставьте на машину хотя бы один вечер в две недели.':W>35?'Срок большой, первые темы успеют забыться. Добавьте вечер или второй урок.':e*p>=8?'Темп высокий. Заложите пару недель запаса на работу и болезни.':'Спокойный темп. Пропущенная неделя сдвинет срок ровно на неделю.'}
+  G.forEach(function(g){$$('button',g).forEach(function(b,i,A){b.onclick=function(){A.forEach(function(x){x.setAttribute('aria-pressed',x===b)});schet()}})});
+  r.onclick=function(){r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')!=='true');schet()}
 }
 
 /* ---------- общее для уроков: режим и ответ */
