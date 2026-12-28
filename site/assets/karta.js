@@ -12,6 +12,9 @@ var S={u:P0.u||'any',m:P0.m||'any',z:null,r:null,pl:null,v:P0.v||(P0.z&&D.z[P0.z
 /* ---------- что горит: у кого есть эта работа и марка (условно) ---------- */
 /* одобренные мастера (папка mastera): в их зонах решают их собственные работы и марки. Остальные зоны в черновике горят условно (T.us) */
 var MA=T.ma||[],DN=Math.floor(Date.now()/864e5);
+/* набор мастеров (28.12.2026): мастера в зоне нет — карточка говорит об этом и ведёт к помощнику, в «Сделай сам» и к анкете. NV: на карте ещё ни одного мастера, тогда светится выбранная зона */
+var NB=T.nb||null,NV=!!NB&&!MA.length;if(NV)S.t='g';
+function yar(z){return est(z)||NV}
 function vzone(z){return MA.filter(function(m){return m.z.indexOf(z)>=0})}
 function mast(z){return vzone(z).filter(function(m){return (S.u==='any'||S.u in m.u)&&(S.m==='any'||m.m.indexOf(S.m)>=0)})}
 function est(z){return vzone(z).length?!!mast(z).length:!!T.us&&T.u[S.u].z.indexOf(z)>=0&&T.m[S.m].z.indexOf(z)>=0}
@@ -46,7 +49,7 @@ ID.forEach(function(z){
   p.addEventListener('focus',function(){if(S.v==='M'&&!S.z&&q.g&&p.matches(':focus-visible')){var x=q.c[0]*cam.s+cam.x,y=q.c[1]*cam.s+cam.y;if(x<8||y<8||x>okno.clientWidth-8||y>okno.clientHeight-8){S.v='O';karta()}}});
   p.addEventListener('pointerdown',function(){krup(z)});      // крупная картинка начинает грузиться ещё до отпускания пальца
   p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vybor(z)}});
-  p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!S.z&&est(z)){ZA[z].h=1;ziv(z,1,-.035,0)}});
+  p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!S.z&&yar(z)){ZA[z].h=1;ziv(z,1,-.035,0)}});
   p.addEventListener('pointerleave',function(){if(ZA[z].h){ZA[z].h=0;ziv(z,est(z)?1:0,est(z)?0:.07,0)}});
   ZA[z]={a:0,y:.07,o:[0,.07],k:[0,.07],t:0,h:0};L[z]={p:p,l:metka(q.g?q.n:q.k,q.g?'s':''),b:q.b}});
 var mos=metka('Москва','bol');
@@ -96,24 +99,24 @@ function kam(){
       else{s.e.remove();zapas(s.v)}}
     list.e.style.transform=otn(list.d,c)}
   cam=c;sv.setAttribute('viewBox',[-c.x/c.s,-c.y/c.s,w/c.s,h/c.s].join(' '));
-  ID.forEach(function(z){L[z].l.classList.toggle('t',!est(z));L[z].l.classList.toggle('sv',!!S.on[z])});
+  ID.forEach(function(z){L[z].l.classList.toggle('t',!yar(z));L[z].l.classList.toggle('sv',!!S.on[z])});
   clearTimeout(ps);if(sm&&!S.z){ml.classList.add('tih');ps=setTimeout(function(){podpisi(c);ml.classList.remove('tih')},430)}else podpisi(c);
   polet(c,ot);return sm}
 
 /* вылет: одна зона, один холст. Крупную картинку распаковываем до взлёта, в полёте ничего не рисуем */
 function kraska(f){var c=f.e.getContext('2d'),w=f.e.width,h=f.e.height,b=krup(f.z),r=SP[f.z],s=gruz0.s,ris=function(){if(b.ok)c.drawImage(b.im,0,0,w,h);else if(s.ok)c.drawImage(s.im,r[0],r[1],r[2],r[3],0,0,w,h)};
-  f.k=b.ok;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);ris();f.on=est(f.z);
+  f.k=b.ok;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);ris();f.on=yar(f.z);
   if(!f.on){c.globalCompositeOperation='saturation';c.fillStyle='#777';c.globalAlpha=.92;c.fillRect(0,0,w,h);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#0A0F13';c.globalAlpha=.3;c.fillRect(0,0,w,h);c.globalAlpha=1;c.globalCompositeOperation='destination-in';ris();c.globalCompositeOperation='source-over'}}
 function mesto0(z,c,s){var b=D.z[z].b;return 'translate('+(b[0]*c.s+c.x)+'px,'+(b[1]*c.s+c.y)+'px) scale('+c.s/s+')'}
 function zamer(){var n=0,a=0;requestAnimationFrame(function f(t){if(!n)a=t;if(n++<20)requestAnimationFrame(f);else if((t-a)/20>28&&!document.hidden&&!window.__polet)legko()})}
 function polet(c,ot){
   if(F&&F.z!==S.z){var u=F,on=est(u.z)&&!S.z;F=null;u.g=1;u.e.classList.add('dom');u.e.style.transition='';u.e.style.transform=mesto0(u.z,c,u.s);if(!on)u.e.style.opacity=0;u.x=setTimeout(function(){delete SKR[u.z];zony();u.e.remove();u.e.width=0;if(L[u.z].u===u)L[u.z].u=null},tiho||LG?0:on?720:430);L[u.z].u=u}
   if(!S.z||!gruz0)return;var z=S.z,b=D.z[z].b,m=L[z].m,W=(b[2]-b[0])*m.s,H=(b[3]-b[1])*m.s,kon='translate('+m.x+'px,'+m.y+'px)';
-  if(F){if(F.w!==W||F.h!==H){F.e.width=Math.round(W*pl());F.e.height=Math.round(H*pl());F.w=W;F.h=H;F.s=m.s;F.e.style.width=W+'px';F.e.style.height=H+'px';F.e.style.transition='none';F.e.style.transform=kon;F.g=1;kraska(F)}else if(F.on!==est(z))kraska(F);return}
+  if(F){if(F.w!==W||F.h!==H){F.e.width=Math.round(W*pl());F.e.height=Math.round(H*pl());F.w=W;F.h=H;F.s=m.s;F.e.style.width=W+'px';F.e.style.height=H+'px';F.e.style.transition='none';F.e.style.transform=kon;F.g=1;kraska(F)}else if(F.on!==yar(z))kraska(F);return}
   var u0=L[z].u;if(u0){clearTimeout(u0.x);u0.e.remove();L[z].u=null}
   var f=F={z:z,e:holst('lz',W,H),w:W,h:H,s:m.s,g:0},k=krup(z);f.e.style.width=W+'px';f.e.style.height=H+'px';f.e.style.transition='none';SKR[z]=1;
   if(LG||tiho){f.e.style.transform=kon;f.g=1;kraska(f);st.after(f.e);zony();if(!k.ok)k.g.then(function(){if(F===f)kraska(f)});return}
-  f.e.style.transform=mesto0(z,ot,m.s);if(!est(z))f.e.style.opacity=0;kraska(f);st.after(f.e);zony();
+  f.e.style.transform=mesto0(z,ot,m.s);if(!yar(z))f.e.style.opacity=0;kraska(f);st.after(f.e);zony();
   var go=function(){if(F!==f||f.g)return;f.g=1;if(k.ok&&!f.k)kraska(f);void f.e.offsetWidth;f.e.style.transition='';f.e.style.opacity='';f.e.style.transform=kon;f.t=performance.now();zamer()};
   if(k.ok)go();else setTimeout(go,170);
   k.g.then(function(){if(!f.g)go();else if(F===f&&!f.k)setTimeout(function(){if(F===f&&!f.k)kraska(f)},Math.max(0,1020-(performance.now()-f.t)))})}
@@ -125,7 +128,7 @@ function gruz(){if(gruz0)return gruz0.g;var a=S.v,b=a==='O'?'M':'O',im={M:'karta
 function karta(vsp){
   gruz();if(!gruz0[S.v].src&&gruz0.d)gruz0.d();okno.classList.toggle('op',!!S.z);$('#naz').hidden=!S.z;$('.vid').hidden=!!S.z;
   $$('.vid button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S.v)});
-  var g=goryat().reverse();ID.forEach(function(z){var on=est(z);L[z].p.classList.toggle('tem',!on);ziv(z,on?1:0,on?0:.07,vsp&&on?g.indexOf(z)*75:0)});
+  var g=goryat().reverse();ID.forEach(function(z){var on=est(z);L[z].p.classList.toggle('tem',!yar(z));ziv(z,on?1:0,on?0:.07,vsp&&on?g.indexOf(z)*75:0)});
   var sm=kam();dugi(sm?.55:0);metki()}
 
 /* дуги «откуда приедет»: для узких работ от мастера к остальным зонам. Свечение — широкая полупрозрачная линия */
@@ -196,7 +199,8 @@ function status(z){var t=S.on[z];
   if(t){var d=Math.min(1,(Date.now()-t)/1000/SEK),o=Math.max(1,Math.ceil(MIN*(1-d)));return '<div class="stt on"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="dg" cx="18" cy="18" r="15.9" style="stroke-dashoffset:'+(100*d).toFixed(1)+'"/></svg><div><b>Свободен</b><small>погаснет через '+o+' мин, если мастер не подтвердит</small></div></div>'}
   var p=S.pogas===z;return '<div class="stt"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/></svg><div><b>'+(p?'Статус погас сам':'Отметки нет')+'</b><small>'+(p?'мастер не подтвердил, что свободен':'позвоните: мастер скажет, когда сможет')+'</small></div></div>'}
 function kartochka(){var z=S.z,h='',c=chto(),kn=function(d,t,k,dz){return '<button type="button" class="kn'+(k||'')+'" data-d="'+d+'"'+(dz?' data-z="'+dz+'"':'')+'>'+t+'</button>'};
-  if(!z){
+  if(!z&&NV)h='<h3>'+E(NB.h)+'</h3><p class="mut">'+E(NB.t)+'</p>'+kn('iskat','Вписать район или метро',' b')+'<a class="ssl" href="'+U(NB.an[1])+'">'+E(NB.an[0])+'</a>';
+  else if(!z){
     if(S.ot)h='<h3>Сюда приедет мастер из '+E(D.z[S.ot[0]].iz)+'</h3><p class="mut">'+E(D.z[S.ot[1]].n)+'. Мастер приедет или примет машину у себя: договоритесь по телефону.</p>'+kn('zona','Открыть этого мастера','',S.ot[0]);
     else if(!goryat().length)h='<h3>Такого мастера пока нет</h3><p class="mut">'+E(c)+'. Уберите марку или выберите другую работу.</p>'+kn('sbros','Показать всех',' b');
     else h='<h3>'+(c?E(c)+': где есть мастер':'Нажмите на свою зону')+'</h3><p class="mut">'+(T.u[S.u].uz?'Таких мастеров мало в любом городе. Линии показывают, кто к кому приедет. Можно привезти машину и к нему.':'Горит жёлтым: там есть такой мастер. В тёмной зоне такого мастера нет: позвоните соседнему, он скажет, приедет ли.')+'</p>'+kn('iskat','Вписать район или метро',' b')}
@@ -206,8 +210,10 @@ function kartochka(){var z=S.z,h='',c=chto(),kn=function(d,t,k,dz){return '<butt
     else if(est(z))h='<div class="mas"><div class="fo">фото</div><div><h3>'+Z('имя мастера')+'</h3><p>'+E(gde)+'</p>'+(S.pl?'<p class="mut">Своей зоны здесь нет. Ближайшая: '+E(q.n)+'. Поедет ли мастер и за сколько, скажет он сам.</p>':'')+(c?'<p class="mut">'+E(c)+'</p>':'')+'</div></div><div data-stt>'+status(z)+'</div><div class="par"><span>Вызов сюда</span>'+Z('цена от мастера')+'</div><div class="kns">'+kn('zvon',ic('tel')+'Позвонить мастеру')+kn('sms',ic('sms')+'Написать SMS',' b')+'</div>'+
       (T.ph[z]&&P0.z!==z?'<a class="ssl" href="'+U(T.ph[z])+'">Страница: '+E(q.n)+'</a>':'')+(T.u[S.u].h&&S.u!==P0.u?'<a class="ssl" href="'+U(T.u[S.u].h)+'">Подробно: '+E(delo(T.u[S.u]))+'</a>':'')+
       '<div class="dem"><span><b>Проба глазами мастера.</b> Он сам отмечается, что свободен. 45 минут здесь идут за 18 секунд.</span>'+kn('svob',S.on[z]?'Я ещё свободен':'Я свободен')+'</div>';
+    else if(NB)h='<h3>'+E(gde)+': '+E(c?NB.zr:NB.z)+'</h3><p class="mut">'+(c?E(c)+'. ':'')+E(NB.zt)+'</p><div class="kns"><a class="kn" data-zv href="'+U(NB.sam[1])+'">'+E(NB.sam[0])+'</a><a class="kn b" data-zv href="#prilozhenie">'+ic('sms')+E(NB.pom)+'</a></div>'+(T.ph[z]&&P0.z!==z?'<a class="ssl" href="'+U(T.ph[z])+'">Страница: '+E(q.n)+'</a>':'')+'<a class="ssl" href="'+U(NB.an[1])+'">'+E(NB.an[0])+'</a>';
     else{var n=blizh(z);h='<h3>'+E(gde)+': '+(c?'такого мастера здесь нет':'своего мастера пока нет')+'</h3>'+(n?'<p class="mut">'+(c?E(c)+'. ':'')+'Ближайший: '+E(D.z[n].n)+'. Приедет сюда или примет у себя.</p><div class="kns">'+kn('zona','Открыть ближайшего','',n)+kn('otkuda','Показать, откуда поедет',' b',n)+'</div>':'<p class="mut">Уберите марку или выберите другую работу.</p>'+kn('sbros','Показать всех',' b'))}}
-  kart.innerHTML=h;$('#barm').textContent=z&&est(z)?': '+(D.z[z].k||D.z[z].n):'';$('#bar .kn').classList.toggle('dl',$('#barm').textContent.length>9);
+  kart.innerHTML=h;if(!$('#barm')){MS.knop&&MS.knop();return}      // внизу кнопка помощника, она от карты не зависит
+  $('#barm').textContent=z&&est(z)?': '+(D.z[z].k||D.z[z].n):'';$('#bar .kn').classList.toggle('dl',$('#barm').textContent.length>9);
   if($('main .per [data-d="vybrat"]')){var da=!!(z&&est(z)),nk=$('#bar .kn');nk.dataset.d=da?'zvon':'vybrat';$('#bart').textContent=da?'Позвонить мастеру':'Выбрать мастера';$('use',nk).setAttribute('href',da?'#i-tel':'#i-mesto')}
   MS.knop&&MS.knop()}
 var chs=0;function chasy(){if(!chs)chs=setInterval(tik,400)}      // счётчик идёт, только пока кто-то свободен
@@ -226,7 +232,7 @@ function zvon(){if(!S.z&&!S.ot&&!S.zk&&P0.z){S.z=P0.z;vse()}
 function sms(){okn('<h2>Рассказ для мастера</h2><p class="mut">Текст собрался из того, что вы нажали. На сайте он откроется в сообщениях телефона: допишите год и отправьте сами.</p><p class="sms">'+E(tekst())+'</p><p class="mut">Это черновик: ничего не отправляется и нигде не хранится.</p><button type="button" class="kn" data-x>Понятно</button>')}
 MS.zvon=zvon;
 /* главная (Олег 23.12): кнопка ведёт к карте; зону выбрали — нижняя кнопка становится звонком */
-MS.vybrat=function(){kKarte();var p=$('.po');p.classList.remove('mig');void p.offsetWidth;p.classList.add('mig');tost('Нажмите на свою зону или напишите район: покажем мастера.')};
+MS.vybrat=function(){kKarte();var p=$('.po');p.classList.remove('mig');void p.offsetWidth;p.classList.add('mig');tost(NV?NB.h:'Нажмите на свою зону или напишите район: покажем мастера.')};
 document.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var d=b.dataset.d,z=b.dataset.z;
   if(d==='sms')sms();else if(d==='zona')otkr(z);
   else if(d==='sbros'){S.u=S.m='any';vse()}
@@ -255,7 +261,7 @@ function isk(q){q=nr(q);if(!q)return [];
 /* жалоба вместо адреса: ведём к кнопке «Что случилось?». Число — номер кнопки (T.s), слово — страница работы, gar — запах гари */
 var ZH=[[/камаз|фур[аыу]|тягач|грузов/,'gruz'],[/ключ|имм?об/,'key'],[/печк|дует/,'pech'],[/сигнал|брел|сирен/,'sig'],[/заряд|зарежа|генер|батарейк/,'zar'],[/оборот|дрос+ел/,'u:drossel'],[/чек|check|троит|дерг/,'chek'],[/ак+[ау]м|сдох|разряд|прикур/,'akb'],[/завод|завел|завес|крут|щ[её]лк|стартер/,'start'],[/гар[иь](?![а-я])|дым|горел/,'gar'],[/вебаст|эбершп|планар|автоном/,'u:avto'],[/поворотн|стекл|фар[аы]|свет|провод|дворник|замкн|замык/,'u:provodka'],[/не едет|не работает|сломал|машин|ремонт|мастер|электрик/,'drugoe']];
 function zhal(q){q=nr(q);for(var i=0;i<ZH.length;i++)if(ZH[i][0].test(q))return ZH[i][1];return ''}
-function zhn(k){return k==='gar'?['Запах гари или дым','заглушите мотор, отойдите от машины и звоните 112']:k.slice(0,2)==='u:'?[delo(T.u[k.slice(2)]),'открыть страницу работы']:k==='drugoe'?['Поломки нет в списке?','что проверить и что сказать мастеру']:[T.s.filter(function(s){return s.i===k})[0].n,'что проверить самому и кто поможет']}
+function zhn(k){return k==='gar'?['Запах гари или дым','заглушите мотор, отойдите от машины и звоните 112']:k.slice(0,2)==='u:'?[delo(T.u[k.slice(2)]),'открыть страницу работы']:k==='drugoe'?['Поломки нет в списке?',NB?'что проверить самому':'что проверить и что сказать мастеру']:[T.s.filter(function(s){return s.i===k})[0].n,NB?'что проверить самому':'что проверить самому и кто поможет']}
 function spis(){najd=isk(inp.value);akt=0;var z=najd.length?'':zhal(inp.value),q=nr(inp.value),n=z&&zhn(z);sp.innerHTML=najd.map(function(x,i){return '<li role="option" id="o'+i+'" data-i="'+i+'" aria-selected="'+(i===0)+'"><span>'+E(x.t)+'</span><small>'+E(x.s)+'</small></li>'}).join('')||(z?'<li role="option" data-zh="'+z+'" aria-selected="true"><span>'+E(n[0])+'</span><small>'+n[1]+'</small></li>':q.length>1?'<li role="option" aria-selected="false"><span>Не нашлось</span><small>'+(/\d+ ?км|мкад|ттк/.test(q)?'напишите ближайший район или метро':'попробуйте район, город или станцию метро')+'</small></li>':'');sp.hidden=!sp.innerHTML;inp.setAttribute('aria-expanded',!sp.hidden)}
 function kzh(k){if(k==='gar')return;if(k.slice(0,2)==='u:'){var h=T.u[k.slice(2)].h;if(h)location.href=U(h);else{zakrSp();inp.blur();inp.value='';filtr(k.slice(2))}return}zakrSp();inp.blur();inp.value='';sluch(k)||(location.href=U('/')+'#slu-'+k)}
 function zakrSp(){sp.hidden=true;inp.setAttribute('aria-expanded',false)}
@@ -276,17 +282,21 @@ var slu=$('#slu')||document.createElement('div'),pan=document.createElement('div
 var SB=$$('button',slu);
 /* открыть жалобу по имени: из поиска на карте и по ссылке /#slu-pech */
 function sluch(k){var i=T.s.findIndex(function(s){return s.i===k}),b=SB[i];if(!b)return false;if(b.getAttribute('aria-expanded')!=='true')b.click();if(shir.matches)b.scrollIntoView({behavior:MYAG,block:'center'});return true}
-SB.forEach(function(b,i){b.onclick=function(){var ot=b.getAttribute('aria-expanded')==='true';SB.forEach(function(x){x.setAttribute('aria-expanded',false)});pan.remove();S.sim=S.ans=null;if(ot)return;
+if(!NB)SB.forEach(function(b,i){b.onclick=function(){var ot=b.getAttribute('aria-expanded')==='true';SB.forEach(function(x){x.setAttribute('aria-expanded',false)});pan.remove();S.sim=S.ans=null;if(ot)return;
   b.setAttribute('aria-expanded',true);S.sim=i;var l=b;SB.forEach(function(x){if(x.offsetTop===b.offsetTop)l=x});l.after(pan);pan.style.animation='none';void pan.offsetWidth;pan.style.animation='';panel(i,pan);
   if(!shir.matches)scrollBy({top:b.getBoundingClientRect().top-72,behavior:MYAG})}});
 
+/* мастеров ещё нет: зоны по очереди загораются и гаснут, видно, что на них можно нажать */
+function volna(){if(tiho||LG||S.z)return;var g=ID.slice().reverse();g.forEach(function(z,i){ziv(z,1,0,i*70)});setTimeout(function(){if(!S.z)g.forEach(function(z,i){ziv(z,0,.07,i*45)})},1900+g.length*30)}
+
 /* ---------- запуск ---------- */
+$('#karta').classList.toggle('nv',NV);
 var hs=/^#slu-([a-z]+)$/.exec(location.hash);if(hs)setTimeout(function(){sluch(hs[1])},60);
 var key=$('#key');if(key){S.sim=T.s.findIndex(function(s){return s.i===key.dataset.sim});panel(S.sim,key)}
 vkladki();kartochka();kam();$('#naz').hidden=true;
 $$('.vid button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S.v)});
 var vidno=false,sm=new IntersectionObserver(function(x){if(!x[x.length-1].isIntersecting||vidno)return;vidno=true;sm.disconnect();var v=S.v;gruz();gruz0[v].g.then(function(){kam();setTimeout(function(){okno.classList.add('got')},400)});
-  gruz0.g.then(function(){karta(1);if(P0.z&&!S.z)setTimeout(function(){if(!S.z&&!S.ot){S.z=P0.z;vse()}},tiho?0:1500)})},{threshold:.18});sm.observe(okno);
+  gruz0.g.then(function(){karta(1);if(NV)volna();if(P0.z&&!S.z)setTimeout(function(){if(!S.z&&!S.ot){S.z=P0.z;vse()}},tiho?0:1500)})},{threshold:.18});sm.observe(okno);
 new IntersectionObserver(function(x){document.body.classList.toggle('kv',x[x.length-1].isIntersecting)},{threshold:.25}).observe(okno);
 /* картинки карты грузим заранее, когда до неё остаётся полэкрана */
 new IntersectionObserver(function(x,o){if(x.some(function(q){return q.isIntersecting})){o.disconnect();gruz()}},{rootMargin:'420px 0px'}).observe(okno);
