@@ -81,7 +81,7 @@ header .w{display:flex;align-items:center;gap:14px;min-height:58px}
 .sl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 .sl>button{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 11px;border:1.5px solid var(--ln);border-radius:15px;background:var(--k);text-align:left;font-weight:600;font-size:15.5px;line-height:1.2;transition:border-color .2s,background .2s}
 .sl>button svg{width:28px;height:28px;flex:none;color:var(--y)}
-@media(max-width:400px){.sl>button{gap:8px;padding:8px 9px}}
+.sl>button span{min-width:0;hyphens:auto;overflow-wrap:anywhere}@media(max-width:400px){.sl>button{gap:7px;padding:8px}.sl>button svg{width:25px;height:25px}}
 @media(max-width:389px){.blk .cep button{font-size:11.5px}.sl>button{gap:8px;padding:8px;font-size:14.5px}.sl>button svg{width:24px;height:24px}}
 .sl>button[aria-expanded=true]{background:var(--y);border-color:var(--y);color:var(--yt)}.sl>button[aria-expanded=true] svg{color:var(--yt)}
 .pan{grid-column:1/-1;background:var(--k);border:1.5px solid var(--y);border-radius:18px;padding:17px 16px 16px;animation:vh .35s var(--os)}
@@ -240,7 +240,7 @@ html.ios .prl-k .mg-g,html:not(.ios) .prl-k .mg-a{order:2}html.ios .prl-k .mg-g,
 .tlf .ek{animation:tlf var(--dl,16s) cubic-bezier(.5,0,.5,1) infinite alternate;animation-play-state:paused;will-change:transform}.tlf.zh .ek{animation-play-state:running}
 @keyframes tlf{0%,14%{transform:none}86%,to{transform:translateY(var(--sd,0))}}
 @media(min-width:700px){.prl{grid-template-columns:1fr 300px;align-items:stretch}.prl-t{padding:26px 0 26px 26px}.prl-f{height:auto;min-height:392px;padding-top:30px}}
-@media(max-width:380px){.prl-k .kn{flex-basis:100%}}
+@media(max-width:400px){.prl-k .kn{padding:0 8px 0 10px;gap:6px;letter-spacing:-.025em}.prl-k .kn svg{width:23px;height:23px}}@media(max-width:380px){.prl-k .kn{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.tlf .ek{animation:none}}
 .w>.raz.pril,main>.w.pril{padding-top:0}
 .mu{margin:0 0 22px;padding:14px 16px;border:1px solid var(--ln);border-radius:18px;background:var(--k);color:var(--ink)}
@@ -264,7 +264,7 @@ html.mu-on body:has(#bar:not(.on)) .mu-mini,html.mu-on body:not(:has(#bar)) .mu-
 @media(max-width:899px){body:has(#gde:focus) .mu-mini,body.mo .mu-mini{display:none}}
 article.mt>.raz.pril{padding-left:0;padding-right:0}
 @media(min-width:900px) and (max-width:1199px){#menu{gap:0}#menu a{padding-left:7px;padding-right:7px;font-size:14px;white-space:nowrap}header .w{gap:8px}header .w>a{flex:none}#menu a.pr-menu{display:none}}</style>
-<script src="../assets/msk.js?v=2ff8d2c6" defer></script>
+<script src="../assets/msk.js?v=89069af7" defer></script>
 <style>.mrz{text-align:left;margin:22px 0 26px;border:1px solid var(--ln);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--k),var(--bg2));color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.28)}
 .mrz *{box-sizing:border-box}.mrz button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
 .mr-h{padding:15px 16px 11px}.mr-h b{display:block;font-size:19px;line-height:1.25;color:#fff}.mr-h span{display:block;margin-top:5px;font-size:14.5px;line-height:1.45;color:var(--mut)}
