@@ -121,6 +121,16 @@
 @media(max-width:820px){.mrz[data-mr=zazhig] .mr-st{aspect-ratio:16/10}}
 @media(max-width:820px){.mrz[data-mr=davlen] .mr-st{aspect-ratio:16/10}}
 @media(max-width:820px){.mrz[data-mr=gabar] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=dmrv] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=salfil] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=trapec] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=podrul] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=dalnij] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=nomer] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=remen] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=gudit] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=dver] .mr-st{aspect-ratio:16/10}}
+@media(max-width:820px){.mrz[data-mr=svecha] .mr-st{aspect-ratio:16/10}}
 @media(max-width:379px){.mrz[data-mr] .mr-c button{padding-left:4px;padding-right:4px;gap:3px}}
 @media(max-width:820px){.mrz[data-mr=omyv] .mr-st{aspect-ratio:16/10}}
 @media(max-width:820px){.mrz[data-mr=klyuch] .mr-st{aspect-ratio:16/10}}
